@@ -17,7 +17,11 @@ import (
 func main() {
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 
-	cfg := config.Load()
+	cfg, err := config.Load()
+	if err != nil {
+		logger.Error("設定の読み込みに失敗しました", "error", err)
+		os.Exit(1)
+	}
 	httpServer := &http.Server{
 		Addr:    cfg.Addr(),
 		Handler: server.New(),
@@ -25,7 +29,11 @@ func main() {
 
 	errCh := make(chan error, 1)
 	go func() {
-		logger.Info("サーバーを起動しました", "addr", cfg.Addr())
+		logger.Info("サーバーを起動しました", "addr", cfg.Addr(), "development", cfg.IsDevelopment())
+		if cfg.IsDevelopment() {
+			errCh <- httpServer.ListenAndServeTLS(cfg.TLSCertFile(), cfg.TLSKeyFile())
+			return
+		}
 		errCh <- httpServer.ListenAndServe()
 	}()
 

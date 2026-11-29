@@ -22,8 +22,12 @@
 
 ## サーバー
 
+| 機能 | URL | 備考 |
+| :-- | :-- | :-- |
+| APIサーバー | https://localhost:8080 |  |
+
 ```sh
 make start_server
 ```
 
-`GET /health` が `{"status":"ok"}` を返します。ポートは環境変数 `PORT` で変更できます（未設定時は `8080`）。
+`GET /health` が `{"status":"ok"}` を返します。ポートは環境変数 `PORT` で変更できます。
