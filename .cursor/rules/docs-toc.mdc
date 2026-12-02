@@ -1,0 +1,6 @@
+---
+alwaysApply: false
+globs: docs/**/*.md
+---
+
+`docs/` 配下の Markdown を変更したら、`.cursor/skills/docs-toc/SKILL.md` に従って `docs/README.md` の目次を更新する。
