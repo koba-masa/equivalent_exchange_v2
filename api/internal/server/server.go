@@ -3,7 +3,7 @@ package server
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/koba-masa/equivalent_exchange_v2/internal/handler"
+	"github.com/koba-masa/equivalent_exchange_v2/api/internal/handler"
 )
 
 func New() *gin.Engine {
