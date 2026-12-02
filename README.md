@@ -34,7 +34,7 @@
 make start_server
 ```
 
-`GET /health` が `{"status":"ok"}` を返します。ポートは環境変数 `PORT` で変更できます。
+`GET /health` は、DBに接続できるとき 200 と `{"status":"ok"}` を返します。接続できないときは 503 を返します。ポートは環境変数 `PORT` で変更できます。
 
 protobuf の Go コードは、buf 1.75.0 で次のコマンドから生成します。
 
@@ -52,3 +52,15 @@ curl -sk -X POST \
 ```
 
 応答は `{"status":"ok"}` です。
+
+## データベース
+
+API は Compose の PostgreSQL に接続します。`.envrc.sample` の `POSTGRES_USER`、`POSTGRES_PASSWORD`、`POSTGRES_DB`、`POSTGRES_HOST`（`localhost`）、`POSTGRES_PORT`（`5432`）を設定してください。マイグレーション用の `DATABASE_URL` も同じファイルにあります。未設定の場合、サーバーは起動しません。
+
+```sh
+docker compose up -d
+make migrate_up
+make start_server
+```
+
+DB が起動済みでマイグレーション済みなら、`make start_server` でサーバーを起動できます。`make migrate_down` は直近のマイグレーションを1つ戻します。マイグレーションには golang-migrate v4.20.1 を使います。`make migrate_up` がコマンドを取得します。
