@@ -1,5 +1,5 @@
 memo/*
 .envrc
-tmp/*
-!tmp/certs/
-!tmp/certs/**
+api/tmp/*
+!api/tmp/certs/
+!api/tmp/certs/**

@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/koba-masa/equivalent_exchange_v2/internal/config"
-	"github.com/koba-masa/equivalent_exchange_v2/internal/server"
+	"github.com/koba-masa/equivalent_exchange_v2/api/internal/config"
+	"github.com/koba-masa/equivalent_exchange_v2/api/internal/server"
 )
 
 func main() {

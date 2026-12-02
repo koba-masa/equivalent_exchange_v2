@@ -1,4 +1,4 @@
-module github.com/koba-masa/equivalent_exchange_v2
+module github.com/koba-masa/equivalent_exchange_v2/api
 
 go 1.27.3
 
