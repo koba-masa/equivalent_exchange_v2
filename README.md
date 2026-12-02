@@ -35,3 +35,20 @@ make start_server
 ```
 
 `GET /health` が `{"status":"ok"}` を返します。ポートは環境変数 `PORT` で変更できます。
+
+protobuf の Go コードは、buf 1.75.0 で次のコマンドから生成します。
+
+```sh
+make proto_generate
+```
+
+サンプルの Health サービスは、Gin と同じサーバーで Connect として配信します。サーバー起動後、次で呼び出せます。
+
+```sh
+curl -sk -X POST \
+  https://localhost:8080/equivalentexchange.v1.HealthService/Check \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
+応答は `{"status":"ok"}` です。
