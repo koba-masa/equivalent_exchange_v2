@@ -1,3 +1,5 @@
 export POSTGRES_USER=equivalent_exchange
 export POSTGRES_PASSWORD=ee123
 export POSTGRES_DB=equivalent_exchange
+export PORT=8080
+export APP_ENV=development
