@@ -31,3 +31,42 @@ jobs:
             git diff
             exit 1
           fi
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.6
+        env:
+          POSTGRES_USER: equivalent_exchange
+          POSTGRES_PASSWORD: ee123
+          POSTGRES_DB: equivalent_exchange
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U equivalent_exchange -d equivalent_exchange"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PORT: "8080"
+      POSTGRES_USER: equivalent_exchange
+      POSTGRES_PASSWORD: ee123
+      POSTGRES_DB: equivalent_exchange
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      DATABASE_URL: postgres://equivalent_exchange:ee123@localhost:5432/equivalent_exchange?sslmode=disable
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: Go をセットアップする
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.work
+
+      - name: マイグレーションを適用する
+        run: make migrate_up
+
+      - name: テスト
+        run: go test ./api/...
