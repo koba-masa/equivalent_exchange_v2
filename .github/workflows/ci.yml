@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  proto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: buf 1.75.0 をインストールする
+        run: |
+          curl -sSL -o /usr/local/bin/buf https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Linux-x86_64
+          chmod +x /usr/local/bin/buf
+          buf --version
+
+      - name: buf lint
+        working-directory: proto
+        run: buf lint
+
+      - name: 生成コードに差分がないことを確認する
+        run: |
+          make proto_generate
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            git diff
+            exit 1
+          fi

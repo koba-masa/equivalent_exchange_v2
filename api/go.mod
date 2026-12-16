@@ -2,7 +2,11 @@ module github.com/koba-masa/equivalent_exchange_v2/api
 
 go 1.27.3
 
-require github.com/gin-gonic/gin v1.12.0
+require (
+	connectrpc.com/connect/v2 v2.0.2
+	github.com/gin-gonic/gin v1.12.0
+	google.golang.org/protobuf v1.36.12
+)
 
 require (
 	github.com/bytedance/gopkg v0.1.3 // indirect
@@ -33,5 +37,4 @@ require (
 	golang.org/x/net v0.51.0 // indirect
 	golang.org/x/sys v0.41.0 // indirect
 	golang.org/x/text v0.34.0 // indirect
-	google.golang.org/protobuf v1.36.10 // indirect
 )
