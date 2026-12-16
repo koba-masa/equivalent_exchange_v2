@@ -6,7 +6,7 @@
 
 ## 設計資料
 
-設計資料は [docs/README.md](docs/README.md) に置きます。
+- [docs/README.md](docs/README.md)
 
 ## 言語
 
