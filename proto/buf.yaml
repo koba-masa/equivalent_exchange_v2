@@ -2,3 +2,6 @@ version: v2
 lint:
   use:
     - STANDARD
+  except:
+    - ENUM_NO_ALLOW_ALIAS
+  enum_zero_value_suffix: _UNDEFINED
