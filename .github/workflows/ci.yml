@@ -31,3 +31,28 @@ jobs:
             git diff
             exit 1
           fi
+
+  postgres:
+    runs-on: ubuntu-latest
+    env:
+      # CI用のダミー値。本番では使わない
+      POSTGRES_USER: ci_dummy_user
+      POSTGRES_PASSWORD: ci_dummy_password
+      POSTGRES_DB: ci_dummy_db
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Start PostgreSQL
+        run: docker compose up -d --wait postgres
+
+      - name: Check PostgreSQL health
+        run: |
+          docker compose ps
+          docker compose exec -T postgres pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+
+      - name: Connect and check version
+        run: |
+          version="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc 'SELECT version();')"
+          echo "$version"
+          echo "$version" | grep -q 'PostgreSQL 19.0'

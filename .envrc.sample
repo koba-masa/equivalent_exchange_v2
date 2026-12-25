@@ -1,3 +1,4 @@
+# ローカル開発用のダミー値。本番では使わない
 export POSTGRES_USER=equivalent_exchange
 export POSTGRES_PASSWORD=ee123
 export POSTGRES_DB=equivalent_exchange

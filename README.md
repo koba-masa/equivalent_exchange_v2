@@ -18,7 +18,7 @@
 
 | 名前 | バージョン |
 | --- | --- |
-| PostgreSQL | 18.6 |
+| PostgreSQL | 19.0 |
 | nginx | - |
 
 ## ランタイム・ツール
@@ -56,3 +56,25 @@ curl -sk -X POST \
 ```
 
 応答は `{"status":"ok"}` です。
+
+## データベース
+
+Docker Compose で PostgreSQL 19.0 を起動します。`.envrc.sample` の値はローカル開発用のダミーです。
+
+```sh
+cp .envrc.sample .envrc
+direnv allow
+make db_up
+```
+
+接続確認:
+
+```sh
+make db_psql
+```
+
+```sql
+SELECT version();
+```
+
+データは名前付きボリューム `postgres_data` に保存します。PostgreSQL 18 以降の公式イメージに合わせ、ボリュームは `/var/lib/postgresql` にマウントしています。`make db_down` で停止してもデータは残ります。
