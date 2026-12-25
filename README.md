@@ -38,6 +38,8 @@
 make start_server
 ```
 
+開発環境のHTTPS用証明書はリポジトリに含めません。`make start_server` を実行すると、証明書が無い場合に `tmp/certs/` へ生成されます。
+
 `GET /health` が `{"status":"ok"}` を返します。ポートは環境変数 `PORT` で変更できます。
 
 protobuf の Go コードは、buf 1.75.0 で次のコマンドから生成します。

@@ -1,9 +1,12 @@
-.PHONY: start_server proto proto_generate proto_lint proto_fmt
+.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs
 
 .DEFAULT_GOAL := start_server
 
-start_server:
+start_server: dev_certs
 	go run ./api/cmd/server
+
+dev_certs:
+	./scripts/dev_certs.sh
 
 proto: proto_generate proto_lint proto_fmt
 
