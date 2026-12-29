@@ -1,4 +1,4 @@
-.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs
+.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs lint fmt
 
 .DEFAULT_GOAL := start_server
 
@@ -18,3 +18,9 @@ proto_lint:
 
 proto_fmt:
 	cd proto && buf format -w
+
+lint:
+	golangci-lint run ./api/...
+
+fmt:
+	golangci-lint fmt ./api/...
