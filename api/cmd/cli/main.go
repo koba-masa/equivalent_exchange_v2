@@ -30,18 +30,18 @@ func main() {
 
 func newRootCmd(logger *slog.Logger) *cobra.Command {
 	cmd := &cobra.Command{
-		Use:           "server",
+		Use:           "cli",
 		Short:         "APIサーバーとマイグレーションを実行する",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	cmd.AddCommand(newServeCmd(logger), newMigrateCmd(logger))
+	cmd.AddCommand(newServerCmd(logger), newMigrateCmd(logger))
 	return cmd
 }
 
-func newServeCmd(logger *slog.Logger) *cobra.Command {
+func newServerCmd(logger *slog.Logger) *cobra.Command {
 	return &cobra.Command{
-		Use:   "serve",
+		Use:   "server",
 		Short: "APIサーバーを起動する",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

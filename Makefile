@@ -3,7 +3,7 @@
 .DEFAULT_GOAL := start_server
 
 start_server: dev_certs
-	go run ./api/cmd/server serve
+	go run ./api/cmd/cli server
 
 dev_certs:
 	./scripts/dev_certs.sh
@@ -21,16 +21,16 @@ proto_fmt:
 
 .PHONY: migrate_up
 migrate_up:
-	go run ./api/cmd/server migrate up
+	go run ./api/cmd/cli migrate up
 
 .PHONY: migrate_down
 migrate_down:
-	go run ./api/cmd/server migrate down $(or $(n),1)
+	go run ./api/cmd/cli migrate down $(or $(n),1)
 
 .PHONY: migrate_new
 migrate_new:
 	@test -n "$(name)" || { echo "name を指定してください。例: make migrate_new name=xxx"; exit 1; }
-	go run ./api/cmd/server migrate create "$(name)"
+	go run ./api/cmd/cli migrate create "$(name)"
 
 lint:
 	golangci-lint run ./api/...
