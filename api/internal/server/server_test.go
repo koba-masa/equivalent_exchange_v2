@@ -62,7 +62,11 @@ func TestGETHealthUnavailable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer res.Body.Close()
+	defer func() {
+		if err := res.Body.Close(); err != nil {
+			t.Errorf("close body: %v", err)
+		}
+	}()
 	if res.StatusCode != http.StatusServiceUnavailable {
 		t.Fatalf("status = %d", res.StatusCode)
 	}
