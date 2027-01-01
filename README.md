@@ -27,6 +27,7 @@
 | --- | --- |
 | Node.js | 26.13.0 |
 | buf | 1.75.0 |
+| golangci-lint | 2.16.0 |
 | golang-migrate | 4.20.1 |
 
 ## 開発環境の準備
@@ -91,6 +92,13 @@ protobuf の Go コードは、buf 1.75.0 で次のコマンドから生成し�
 
 ```sh
 make proto_generate
+```
+
+Go の lint とフォーマットは、golangci-lint 2.16.0 で次のコマンドから実行します。
+
+```sh
+make lint
+make fmt
 ```
 
 サンプルの Health サービスは、Gin と同じサーバーで Connect として配信します。サーバー起動後、次で呼び出せます。

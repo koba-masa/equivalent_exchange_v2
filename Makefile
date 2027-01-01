@@ -1,4 +1,4 @@
-.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs
+.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs lint fmt
 
 .DEFAULT_GOAL := start_server
 
@@ -31,3 +31,9 @@ migrate_down:
 migrate_new:
 	@test -n "$(name)" || { echo "name を指定してください。例: make migrate_new name=xxx"; exit 1; }
 	migrate create -ext sql -dir api/db/migrations "$(name)"
+
+lint:
+	golangci-lint run ./api/...
+
+fmt:
+	golangci-lint fmt ./api/...
