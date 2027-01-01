@@ -11,6 +11,7 @@ linters:
   exclusions:
     paths:
       - api/gen/
+      - api/internal/db/sqlc/
 
 formatters:
   enable:
@@ -18,3 +19,4 @@ formatters:
   exclusions:
     paths:
       - api/gen/
+      - api/internal/db/sqlc/
