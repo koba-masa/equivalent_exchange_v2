@@ -28,11 +28,10 @@
 | Node.js | 26.13.0 |
 | buf | 1.75.0 |
 | golangci-lint | 2.16.0 |
-| golang-migrate | 4.20.1 |
 
 ## 開発環境の準備
 
-`.envrc.sample` をコピーし、環境変数を読み込みます。`DATABASE_URL` は API とマイグレーションが PostgreSQL に接続するために使います。
+`.envrc.sample` をコピーし、環境変数を読み込みます。API とマイグレーションは `POSTGRES_USER`、`POSTGRES_PASSWORD`、`POSTGRES_DB`、`POSTGRES_HOST`、`POSTGRES_PORT` から DB の URL を組み立てて PostgreSQL に接続します。
 
 ```sh
 cp .envrc.sample .envrc
@@ -84,7 +83,7 @@ make start_server
 
 開発環境のHTTPS用証明書はリポジトリに含めません。`make start_server` を実行すると、証明書が無い場合に `tmp/certs/` へ生成されます。
 
-API は起動時に `DATABASE_URL` で PostgreSQL に接続します。接続できない場合は終了します。
+API は起動時に環境変数から組み立てた URL で PostgreSQL に接続します。接続できない場合は終了します。
 
 `GET /health` は DB に Ping します。成功時は `{"status":"ok"}` を返し、失敗時は 503 と `{"status":"unavailable"}` を返します。ポートは環境変数 `PORT` で変更できます。
 
