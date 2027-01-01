@@ -19,6 +19,19 @@ proto_lint:
 proto_fmt:
 	cd proto && buf format -w
 
+.PHONY: migrate_up
+migrate_up:
+	migrate -path api/db/migrations -database "$(DATABASE_URL)" up
+
+.PHONY: migrate_down
+migrate_down:
+	migrate -path api/db/migrations -database "$(DATABASE_URL)" down $(or $(n),1)
+
+.PHONY: migrate_new
+migrate_new:
+	@test -n "$(name)" || { echo "name を指定してください。例: make migrate_new name=xxx"; exit 1; }
+	migrate create -ext sql -dir api/db/migrations "$(name)"
+
 lint:
 	golangci-lint run ./api/...
 

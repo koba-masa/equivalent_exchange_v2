@@ -2,4 +2,5 @@
 buf = "1.75.0"
 go = "1.27.3"
 golangci-lint = "2.16.0"
+gomigrate = "4.20.1"
 node = "26.13.0"

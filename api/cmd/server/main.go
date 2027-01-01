@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/koba-masa/equivalent_exchange_v2/api/internal/config"
+	"github.com/koba-masa/equivalent_exchange_v2/api/internal/db"
 	"github.com/koba-masa/equivalent_exchange_v2/api/internal/server"
 )
 
@@ -22,9 +23,17 @@ func main() {
 		logger.Error("設定の読み込みに失敗しました", "error", err)
 		os.Exit(1)
 	}
+
+	pool, err := db.Connect(context.Background(), cfg.DatabaseURL)
+	if err != nil {
+		logger.Error("DBへの接続に失敗しました", "error", err)
+		os.Exit(1)
+	}
+	defer pool.Close()
+
 	httpServer := &http.Server{
 		Addr:    cfg.Addr(),
-		Handler: server.New(),
+		Handler: server.New(pool),
 	}
 
 	errCh := make(chan error, 1)

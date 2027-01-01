@@ -1,5 +1,6 @@
 export POSTGRES_USER=equivalent_exchange
 export POSTGRES_PASSWORD=ee123
 export POSTGRES_DB=equivalent_exchange
+export DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}?sslmode=disable
 export PORT=8080
 export APP_ENV=development

@@ -11,8 +11,9 @@ const (
 )
 
 type Config struct {
-	Port   string
-	AppEnv string
+	Port        string
+	AppEnv      string
+	DatabaseURL string
 }
 
 func Load() (Config, error) {
@@ -20,9 +21,14 @@ func Load() (Config, error) {
 	if port == "" {
 		return Config{}, fmt.Errorf("PORT が設定されていません")
 	}
+	databaseURL := os.Getenv("DATABASE_URL")
+	if databaseURL == "" {
+		return Config{}, fmt.Errorf("DATABASE_URL が設定されていません")
+	}
 	return Config{
-		Port:   port,
-		AppEnv: os.Getenv("APP_ENV"),
+		Port:        port,
+		AppEnv:      os.Getenv("APP_ENV"),
+		DatabaseURL: databaseURL,
 	}, nil
 }
 
