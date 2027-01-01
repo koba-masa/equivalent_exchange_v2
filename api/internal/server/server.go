@@ -11,10 +11,10 @@ import (
 	"github.com/koba-masa/equivalent_exchange_v2/api/internal/handler"
 )
 
-func New() http.Handler {
+func New(db handler.Pinger) http.Handler {
 	engine := gin.New()
 	engine.Use(gin.Logger(), gin.Recovery())
-	engine.GET("/health", handler.Health)
+	engine.GET("/health", handler.Health(db))
 
 	rpc := connect.NewServer()
 	equivalentexchangev1connect.RegisterHealthServiceHandler(rpc, handler.HealthService{})

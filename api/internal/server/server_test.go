@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -20,8 +21,16 @@ func init() {
 	gin.SetMode(gin.TestMode)
 }
 
+type stubPinger struct {
+	err error
+}
+
+func (s stubPinger) Ping(context.Context) error {
+	return s.err
+}
+
 func TestGETHealth(t *testing.T) {
-	ts := httptest.NewServer(New())
+	ts := httptest.NewServer(New(stubPinger{}))
 	t.Cleanup(ts.Close)
 
 	res, err := http.Get(ts.URL + "/health")
@@ -41,8 +50,29 @@ func TestGETHealth(t *testing.T) {
 	}
 }
 
+func TestGETHealthUnavailable(t *testing.T) {
+	ts := httptest.NewServer(New(stubPinger{err: errors.New("db down")}))
+	t.Cleanup(ts.Close)
+
+	res, err := http.Get(ts.URL + "/health")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d", res.StatusCode)
+	}
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(body) != `{"status":"unavailable"}` {
+		t.Fatalf("body = %s", body)
+	}
+}
+
 func TestConnectHealthCheck(t *testing.T) {
-	ts := httptest.NewServer(New())
+	ts := httptest.NewServer(New(stubPinger{}))
 	t.Cleanup(ts.Close)
 
 	req, err := http.NewRequest(http.MethodPost, ts.URL+"/equivalentexchange.v1.HealthService/Check", strings.NewReader(`{}`))

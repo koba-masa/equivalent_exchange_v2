@@ -27,6 +27,49 @@
 | --- | --- |
 | Node.js | 26.13.0 |
 | buf | 1.75.0 |
+| golang-migrate | 4.20.1 |
+
+## 開発環境の準備
+
+`.envrc.sample` をコピーし、環境変数を読み込みます。`DATABASE_URL` は API とマイグレーションが PostgreSQL に接続するために使います。
+
+```sh
+cp .envrc.sample .envrc
+direnv allow
+```
+
+direnv を使わない場合は、`.envrc` の内容をシェルで export してください。
+
+PostgreSQL を起動します。
+
+```sh
+docker compose up -d
+```
+
+ツールをインストールします。
+
+```sh
+mise install
+```
+
+マイグレーションを適用します。
+
+```sh
+make migrate_up
+```
+
+マイグレーションを戻す場合。`n` を省略すると 1 件戻します。
+
+```sh
+make migrate_down
+make migrate_down n=2
+```
+
+新しいマイグレーションファイルを作る場合:
+
+```sh
+make migrate_new name=xxx
+```
 
 ## サーバー
 
@@ -40,7 +83,9 @@ make start_server
 
 開発環境のHTTPS用証明書はリポジトリに含めません。`make start_server` を実行すると、証明書が無い場合に `tmp/certs/` へ生成されます。
 
-`GET /health` が `{"status":"ok"}` を返します。ポートは環境変数 `PORT` で変更できます。
+API は起動時に `DATABASE_URL` で PostgreSQL に接続します。接続できない場合は終了します。
+
+`GET /health` は DB に Ping します。成功時は `{"status":"ok"}` を返し、失敗時は 503 と `{"status":"unavailable"}` を返します。ポートは環境変数 `PORT` で変更できます。
 
 protobuf の Go コードは、buf 1.75.0 で次のコマンドから生成します。
 
