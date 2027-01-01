@@ -1,4 +1,4 @@
-.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs lint fmt
+.PHONY: start_server proto proto_generate proto_lint proto_fmt dev_certs lint fmt sqlc_generate
 
 .DEFAULT_GOAL := start_server
 
@@ -18,6 +18,9 @@ proto_lint:
 
 proto_fmt:
 	cd proto && buf format -w
+
+sqlc_generate:
+	sqlc generate
 
 .PHONY: migrate_up
 migrate_up:

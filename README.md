@@ -28,6 +28,7 @@
 | Node.js | 26.13.0 |
 | buf | 1.75.0 |
 | golangci-lint | 2.16.0 |
+| sqlc | 1.32.0 |
 
 ## 開発環境の準備
 
@@ -91,6 +92,12 @@ protobuf の Go コードは、buf 1.75.0 で次のコマンドから生成し�
 
 ```sh
 make proto_generate
+```
+
+SQL から Go のコードは、sqlc 1.32.0 で次のコマンドから生成します。クエリは `api/db/queries/` に置き、生成したコードは `api/internal/db/sqlc/` に出力します。
+
+```sh
+make sqlc_generate
 ```
 
 Go の lint とフォーマットは、golangci-lint 2.16.0 で次のコマンドから実行します。
