@@ -25,14 +25,14 @@ func TestCreateWritesTimestampedFiles(t *testing.T) {
 			t.Fatalf("%s が作成されていません: %v", name, err)
 		}
 		if info.Size() != 0 {
-			t.Fatalf("%s は空ファイルであるべきです", name)
+			t.Fatalf("%s は空ファイルであることを期待しています", name)
 		}
 	}
 }
 
 func TestCreateRejectsEmptyName(t *testing.T) {
 	if err := create(t.TempDir(), "", time.Now().UTC()); err == nil {
-		t.Fatal("エラーになるべきです")
+		t.Fatal("マイグレーション名が空のため、エラーを期待しています")
 	}
 }
 

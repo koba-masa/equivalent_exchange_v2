@@ -75,7 +75,7 @@ func TestDatabaseURLMissingEnv(t *testing.T) {
 
 			_, err := DatabaseURL()
 			if err == nil {
-				t.Fatal("エラーになるべきです")
+				t.Fatal("環境変数が不足しているため、エラーを期待しています")
 			}
 			want := missing + " が設定されていません"
 			if err.Error() != want {
@@ -109,7 +109,7 @@ func TestLoadRequiresPort(t *testing.T) {
 
 	_, err := Load()
 	if err == nil {
-		t.Fatal("エラーになるべきです")
+		t.Fatal("PORT が未設定のため、エラーを期待しています")
 	}
 	if err.Error() != "PORT が設定されていません" {
 		t.Fatalf("error = %q", err.Error())
